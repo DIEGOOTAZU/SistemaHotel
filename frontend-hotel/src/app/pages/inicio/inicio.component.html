@@ -1,0 +1,90 @@
+<div class="pagina">
+
+  <div class="encabezado">
+    <div>
+      <h1>Panel principal</h1>
+      <p>Resumen general del Sistema Hotel</p>
+    </div>
+
+    <button
+      type="button"
+      (click)="cargarDatos()"
+    >
+      Actualizar
+    </button>
+  </div>
+
+  <div
+    class="cargando"
+    *ngIf="cargando"
+  >
+    Cargando información...
+  </div>
+
+  <div
+    class="mensaje-error"
+    *ngIf="mensajeError"
+  >
+    {{ mensajeError }}
+  </div>
+
+  <div
+    class="tarjetas"
+    *ngIf="!cargando && !mensajeError"
+  >
+
+    <article class="tarjeta">
+      <span class="icono">H</span>
+
+      <div>
+        <p>Total de habitaciones</p>
+        <strong>{{ totalHabitaciones }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta disponible">
+      <span class="icono">D</span>
+
+      <div>
+        <p>Habitaciones disponibles</p>
+        <strong>{{ habitacionesDisponibles }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta ocupada">
+      <span class="icono">O</span>
+
+      <div>
+        <p>Habitaciones ocupadas</p>
+        <strong>{{ habitacionesOcupadas }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta reserva">
+      <span class="icono">R</span>
+
+      <div>
+        <p>Total de reservas</p>
+        <strong>{{ totalReservas }}</strong>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="accesos">
+
+    <a routerLink="/habitaciones">
+      Gestionar habitaciones
+    </a>
+
+    <a routerLink="/reservas">
+      Gestionar reservas
+    </a>
+
+    <a routerLink="/reservas/nueva">
+      Registrar nueva reserva
+    </a>
+
+  </div>
+
+</div>

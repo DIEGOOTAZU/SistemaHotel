@@ -1,0 +1,97 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #172554;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-contenido {
+  max-width: 1200px;
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.marca-icono {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.marca div {
+  display: flex;
+  flex-direction: column;
+}
+
+.marca strong {
+  font-size: 17px;
+}
+
+.marca small {
+  margin-top: 2px;
+  color: #bfdbfe;
+  font-size: 12px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu a {
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #dbeafe;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  background-color: #1e3a8a;
+  color: white;
+}
+
+.menu a.activo {
+  background-color: #2563eb;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .navbar-contenido {
+    min-height: auto;
+    padding: 14px 18px;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu a {
+    flex: 1;
+    text-align: center;
+  }
+}

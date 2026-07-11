@@ -1,0 +1,206 @@
+<div class="pagina">
+
+  <div class="tarjeta">
+
+    <div class="encabezado">
+      <div>
+        <h1>
+  {{
+    modoEdicion
+      ? 'Editar habitación'
+      : 'Nueva habitación'
+  }}
+</h1>
+
+<p>
+  {{
+    modoEdicion
+      ? 'Modifique los datos de la habitación'
+      : 'Complete los datos de la habitación'
+  }}
+</p>
+      </div>
+
+      <a
+        routerLink="/habitaciones"
+        class="boton-volver"
+      >
+        Volver
+      </a>
+    </div>
+
+    <div
+      class="mensaje-error"
+      *ngIf="mensajeError"
+    >
+      {{ mensajeError }}
+    </div>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+
+      <div class="fila">
+
+        <div class="campo">
+          <label for="numeroHabitacion">
+            Número de habitación
+          </label>
+
+          <input
+            id="numeroHabitacion"
+            type="number"
+            formControlName="numeroHabitacion"
+            placeholder="Ejemplo: 101"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.numeroHabitacion.touched &&
+              formulario.controls.numeroHabitacion.invalid
+            "
+          >
+            Ingrese un número mayor que cero.
+          </small>
+        </div>
+
+        <div class="campo">
+          <label for="tipoHabitacion">
+            Tipo de habitación
+          </label>
+
+          <select
+            id="tipoHabitacion"
+            formControlName="tipoHabitacion"
+          >
+            <option value="">
+              Seleccione
+            </option>
+
+            <option value="Simple">
+              Simple
+            </option>
+
+            <option value="Doble">
+              Doble
+            </option>
+
+            <option value="Matrimonial">
+              Matrimonial
+            </option>
+
+            <option value="Premium">
+              Premium
+            </option>
+          </select>
+
+          <small
+            *ngIf="
+              formulario.controls.tipoHabitacion.touched &&
+              formulario.controls.tipoHabitacion.invalid
+            "
+          >
+            Seleccione el tipo de habitación.
+          </small>
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="campo">
+          <label for="pisoHabitacion">
+            Piso
+          </label>
+
+          <input
+            id="pisoHabitacion"
+            type="number"
+            formControlName="pisoHabitacion"
+            placeholder="Ejemplo: 1"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.pisoHabitacion.touched &&
+              formulario.controls.pisoHabitacion.invalid
+            "
+          >
+            Ingrese un piso válido.
+          </small>
+        </div>
+
+        <div class="campo">
+          <label for="precioHabitacion">
+            Precio por noche
+          </label>
+
+          <input
+            id="precioHabitacion"
+            type="number"
+            step="0.01"
+            formControlName="precioHabitacion"
+            placeholder="Ejemplo: 120.50"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.precioHabitacion.touched &&
+              formulario.controls.precioHabitacion.invalid
+            "
+          >
+            Ingrese un precio mayor que cero.
+          </small>
+        </div>
+
+      </div>
+
+      <div class="campo">
+        <label for="estadoHabitacion">
+          Estado
+        </label>
+
+        <select
+          id="estadoHabitacion"
+          formControlName="estadoHabitacion"
+        >
+          <option [ngValue]="true">
+            Disponible
+          </option>
+
+          <option [ngValue]="false">
+            Ocupada
+          </option>
+        </select>
+      </div>
+
+      <div class="acciones">
+        <a
+          routerLink="/habitaciones"
+          class="boton-cancelar"
+        >
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="guardando"
+        >
+          {{
+  guardando
+    ? 'Guardando...'
+    : (
+        modoEdicion
+          ? 'Guardar cambios'
+          : 'Guardar habitación'
+      )
+}}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

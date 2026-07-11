@@ -1,0 +1,153 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Gestión de reservas</h1>
+
+      <p>
+        Listado de reservas registradas en el hotel
+      </p>
+    </div>
+
+    <div class="acciones-encabezado">
+
+  <a
+    routerLink="/reservas/nueva"
+    class="boton-nuevo"
+  >
+    Nueva reserva
+  </a>
+
+  <a
+    routerLink="/habitaciones"
+    class="boton-habitaciones"
+  >
+    Habitaciones
+  </a>
+
+  <button
+    type="button"
+    class="boton-actualizar"
+    (click)="cargarDatos()"
+  >
+    Actualizar
+  </button>
+
+</div>
+
+  </div>
+
+  <div
+    class="mensaje-exito"
+    *ngIf="mensajeExito"
+  >
+    {{ mensajeExito }}
+  </div>
+
+  <div
+    class="mensaje-error"
+    *ngIf="mensajeError"
+  >
+    {{ mensajeError }}
+  </div>
+
+  <div
+    class="cargando"
+    *ngIf="cargando"
+  >
+    Cargando reservas...
+  </div>
+
+  <div
+    class="tabla-contenedor"
+    *ngIf="!cargando && reservas.length > 0"
+  >
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>DNI</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+          <th>Habitación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let reserva of reservas">
+
+          <td>
+            {{ reserva.idReserva }}
+          </td>
+
+          <td>
+            {{ reserva.nombreCliente }}
+          </td>
+
+          <td>
+            {{ reserva.dniCliente }}
+          </td>
+
+          <td>
+            {{ formatearFecha(reserva.fechaEntrada) }}
+          </td>
+
+          <td>
+            {{ formatearFecha(reserva.fechaSalida) }}
+          </td>
+
+          <td>
+            <span class="habitacion">
+              {{
+                obtenerHabitacion(
+                  reserva.idHabitacion
+                )
+              }}
+            </span>
+          </td>
+
+          <td>
+
+            <button
+              type="button"
+              class="boton-eliminar"
+              [disabled]="
+                eliminandoId === reserva.idReserva
+              "
+              (click)="eliminarReserva(reserva)"
+            >
+              {{
+                eliminandoId === reserva.idReserva
+                  ? 'Eliminando...'
+                  : 'Eliminar'
+              }}
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div
+    class="vacio"
+    *ngIf="
+      !cargando &&
+      !mensajeError &&
+      reservas.length === 0
+    "
+  >
+    No existen reservas registradas.
+  </div>
+
+</div>

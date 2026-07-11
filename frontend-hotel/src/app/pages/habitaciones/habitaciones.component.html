@@ -1,0 +1,167 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Gestión de habitaciones</h1>
+      <p>Listado de habitaciones registradas en el hotel</p>
+    </div>
+
+    <div class="acciones-encabezado">
+
+  <a
+    routerLink="/reservas"
+    class="boton-reservas"
+  >
+    Reservas
+  </a>
+
+  <a
+    routerLink="/habitaciones/nueva"
+    class="boton-nuevo"
+  >
+    Nueva habitación
+  </a>
+
+  <button
+    type="button"
+    (click)="cargarHabitaciones()"
+  >
+    Actualizar
+  </button>
+
+</div>
+
+  </div>
+
+  <div
+    class="mensaje-exito"
+    *ngIf="mensajeExito"
+  >
+    {{ mensajeExito }}
+  </div>
+
+  <div
+    class="error"
+    *ngIf="mensajeError"
+  >
+    {{ mensajeError }}
+  </div>
+
+  <div
+    class="cargando"
+    *ngIf="cargando"
+  >
+    Cargando habitaciones...
+  </div>
+
+  <div
+    class="tabla-contenedor"
+    *ngIf="!cargando && habitaciones.length > 0"
+  >
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Número</th>
+          <th>Tipo</th>
+          <th>Piso</th>
+          <th>Precio</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let habitacion of habitaciones">
+
+          <td>
+            {{ habitacion.idHabitacion }}
+          </td>
+
+          <td>
+            {{ habitacion.numeroHabitacion }}
+          </td>
+
+          <td>
+            {{ habitacion.tipoHabitacion }}
+          </td>
+
+          <td>
+            {{ habitacion.pisoHabitacion }}
+          </td>
+
+          <td>
+            S/ {{ habitacion.precioHabitacion | number:'1.2-2' }}
+          </td>
+
+          <td>
+
+            <span
+              class="estado"
+              [class.disponible]="habitacion.estadoHabitacion"
+              [class.ocupada]="!habitacion.estadoHabitacion"
+            >
+              {{
+                habitacion.estadoHabitacion
+                  ? 'Disponible'
+                  : 'Ocupada'
+              }}
+            </span>
+
+          </td>
+
+  <td>
+  <div class="acciones-fila">
+
+    <a
+      [routerLink]="[
+        '/habitaciones/editar',
+        habitacion.idHabitacion
+      ]"
+      class="boton-editar"
+    >
+      Editar
+    </a>
+
+    <button
+      type="button"
+      class="boton-eliminar"
+      [disabled]="
+        eliminandoId === habitacion.idHabitacion
+      "
+      (click)="eliminarHabitacion(habitacion)"
+    >
+      {{
+        eliminandoId === habitacion.idHabitacion
+          ? 'Eliminando...'
+          : 'Eliminar'
+      }}
+    </button>
+
+  </div>
+</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div
+    class="vacio"
+    *ngIf="
+      !cargando &&
+      !mensajeError &&
+      habitaciones.length === 0
+    "
+  >
+    No existen habitaciones registradas.
+  </div>
+
+</div>

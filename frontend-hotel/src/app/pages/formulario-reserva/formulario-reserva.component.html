@@ -1,0 +1,225 @@
+<div class="pagina">
+
+  <div class="tarjeta">
+
+    <div class="encabezado">
+
+      <div>
+        <h1>Nueva reserva</h1>
+
+        <p>
+          Complete los datos del cliente y seleccione una habitación
+        </p>
+      </div>
+
+      <a
+        routerLink="/reservas"
+        class="boton-volver"
+      >
+        Volver
+      </a>
+
+    </div>
+
+    <div
+      class="mensaje-error"
+      *ngIf="mensajeError"
+    >
+      {{ mensajeError }}
+    </div>
+
+    <div
+      class="cargando"
+      *ngIf="cargandoHabitaciones"
+    >
+      Cargando habitaciones disponibles...
+    </div>
+
+    <div
+      class="sin-habitaciones"
+      *ngIf="
+        !cargandoHabitaciones &&
+        habitacionesDisponibles.length === 0
+      "
+    >
+      No existen habitaciones disponibles. Registre una habitación
+      o cambie el estado de una existente.
+    </div>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+
+      <div class="fila">
+
+        <div class="campo">
+
+          <label for="nombreCliente">
+            Nombre del cliente
+          </label>
+
+          <input
+            id="nombreCliente"
+            type="text"
+            formControlName="nombreCliente"
+            placeholder="Ejemplo: María López"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.nombreCliente.touched &&
+              formulario.controls.nombreCliente.invalid
+            "
+          >
+            Ingrese el nombre completo del cliente.
+          </small>
+
+        </div>
+
+        <div class="campo">
+
+          <label for="dniCliente">
+            DNI
+          </label>
+
+          <input
+            id="dniCliente"
+            type="text"
+            maxlength="8"
+            formControlName="dniCliente"
+            placeholder="8 dígitos"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.dniCliente.touched &&
+              formulario.controls.dniCliente.invalid
+            "
+          >
+            El DNI debe contener exactamente 8 números.
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="campo">
+
+          <label for="fechaEntrada">
+            Fecha de entrada
+          </label>
+
+          <input
+            id="fechaEntrada"
+            type="date"
+            formControlName="fechaEntrada"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.fechaEntrada.touched &&
+              formulario.controls.fechaEntrada.invalid
+            "
+          >
+            Seleccione la fecha de entrada.
+          </small>
+
+        </div>
+
+        <div class="campo">
+
+          <label for="fechaSalida">
+            Fecha de salida
+          </label>
+
+          <input
+            id="fechaSalida"
+            type="date"
+            formControlName="fechaSalida"
+          >
+
+          <small
+            *ngIf="
+              formulario.controls.fechaSalida.touched &&
+              formulario.controls.fechaSalida.invalid
+            "
+          >
+            Seleccione la fecha de salida.
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="idHabitacion">
+          Habitación disponible
+        </label>
+
+        <select
+          id="idHabitacion"
+          formControlName="idHabitacion"
+        >
+
+          <option [ngValue]="0">
+            Seleccione una habitación
+          </option>
+
+          <option
+            *ngFor="let habitacion of habitacionesDisponibles"
+            [ngValue]="habitacion.idHabitacion"
+          >
+            Habitación {{ habitacion.numeroHabitacion }}
+            - {{ habitacion.tipoHabitacion }}
+            - Piso {{ habitacion.pisoHabitacion }}
+            - S/ {{ habitacion.precioHabitacion | number:'1.2-2' }}
+          </option>
+
+        </select>
+
+        <small
+          *ngIf="
+            formulario.controls.idHabitacion.touched &&
+            formulario.controls.idHabitacion.invalid
+          "
+        >
+          Seleccione una habitación disponible.
+        </small>
+
+      </div>
+
+      <div class="acciones">
+
+        <a
+          routerLink="/reservas"
+          class="boton-cancelar"
+        >
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="
+            guardando ||
+            cargandoHabitaciones ||
+            habitacionesDisponibles.length === 0
+          "
+        >
+          {{
+            guardando
+              ? 'Guardando...'
+              : 'Registrar reserva'
+          }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
